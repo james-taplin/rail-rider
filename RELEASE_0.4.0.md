@@ -1,6 +1,12 @@
 # Rail-Rider 0.4.0 staged checkpoint — 16 November 2026
 
-Implemented and validated offline; **not installed, pushed or published**. James owns DV gameplay testing. Current source is `B:/GitHub repo/dads-railrider`.
+Implemented and validated offline; **installed locally on 16 November 2026 at 00:34 UK**, following James's separate instruction. Not pushed or published. James owns DV gameplay testing. Current source is `B:/GitHub repo/dads-railrider`.
+
+## Installation receipt
+
+Derail Valley was confirmed closed immediately before copying and remained closed afterwards. Installed the verified 75-file 0.4.0 payload from source commit `6a8eae0` into `B:/SteamLibrary/steamapps/common/Derail Valley/Mods/RailRider`. Every installed payload file matches the staged SHA-256 inventory; DLL remains `9384C270DD671D3691B2646EC62116AB7EE7B267423911353F890E400589BF18`.
+
+The previous 76-file installation was copied and independently hash-verified at `build_out/installation-backups/20261116-003400-before-0.4.0/RailRider`. Removed its stale `RailRider.dll.49910.cache`; retained the existing `Settings.xml` and `Models/README.txt` unchanged. Machine-readable receipt: `build_out/validation-0.4.0/installation-receipt.json`. No game launch or gameplay testing was performed. The staging-time statements below about the then-unchanged installation describe the earlier packaging check, before this separately authorized installation.
 
 ## Behavior and ownership
 
@@ -44,6 +50,6 @@ The separate Hunting source project deliberately pins the old `Ballistics.cs` ha
 
 ## Awaiting James in DV
 
-After separately authorized installation: shoot both upper plates from both sides on left/right and outer-sign layouts; confirm visible movement, switch sound and route change once per shot. Check post/gap misses, a nearer obstruction, the UMM toggle, moving-cab shots and a Derry-22 shot if using Hunting. Save/reload the changed junction and check the installed Mapify/DV Signals combination. VR and multiplayer are unverified. These are gameplay acceptance checks, not an app-control or approval blocker.
+Now installed: shoot both upper plates from both sides on left/right and outer-sign layouts; confirm visible movement, switch sound and route change once per shot. Check post/gap misses, a nearer obstruction, the UMM toggle, moving-cab shots and a Derry-22 shot if using Hunting. Save/reload the changed junction and check the installed Mapify/DV Signals combination. VR and multiplayer are unverified. These are gameplay acceptance checks, not an app-control or approval blocker.
 
 This version is the original BB rifle/framework plus switch-sign shooting. It is distinct from the historical experimental 0.4/D52 build discussed in the older framework handover; that removed experimental DLL remains obsolete.

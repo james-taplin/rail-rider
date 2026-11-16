@@ -1,8 +1,8 @@
 # Current checkpoint — 16 November 2026: Rail-Rider 0.4.0
 
-See `RELEASE_0.4.0.md` for the implemented Rail-Rider-owned switch-sign feature, offline evidence, staged package and James-owned gameplay checks. No installation or publication was performed. Public rifle/profile/contact APIs remain; Hunting is a dependent consumer, not the owner of switch shooting. Its separate build hash/fixture pins and hard-coded integration assembly version need review before its next rebuild; they were not changed here.
+See `RELEASE_0.4.0.md` for the implemented Rail-Rider-owned switch-sign feature, offline evidence, staged package and James-owned gameplay checks. Following James's separate instruction, 0.4.0 was installed at 00:34 UK on 16 November with DV confirmed closed; 75 payload hashes verified, prior installation backed up and settings preserved. No game launch, gameplay testing or publication was performed. Public rifle/profile/contact APIs remain; Hunting is a dependent consumer, not the owner of switch shooting. Its separate build hash/fixture pins and hard-coded integration assembly version need review before its next rebuild; they were not changed here.
 
-This new 0.4.0 is the normal BB rifle/framework with switch shooting, not the historical experimental 0.4/D52 DLL warned against below. The installed 0.3.1 remains unchanged. Older notes below are preserved as history; use the new release handover for current build/stage status.
+This new 0.4.0 is the normal BB rifle/framework with switch shooting, not the historical experimental 0.4/D52 DLL warned against below. It now replaces installed 0.3.1, which is retained in the verified backup. Older notes below are preserved as history; use the new release handover for current build/stage/install status.
 
 # RailRider rifle framework checkpoint — 2 November 2026
 
