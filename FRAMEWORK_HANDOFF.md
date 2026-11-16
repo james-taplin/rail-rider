@@ -1,0 +1,33 @@
+# Current checkpoint — 16 November 2026: Rail-Rider 0.4.0
+
+See `RELEASE_0.4.0.md` for the implemented Rail-Rider-owned switch-sign feature, offline evidence, staged package and James-owned gameplay checks. No installation or publication was performed. Public rifle/profile/contact APIs remain; Hunting is a dependent consumer, not the owner of switch shooting. Its separate build hash/fixture pins and hard-coded integration assembly version need review before its next rebuild; they were not changed here.
+
+This new 0.4.0 is the normal BB rifle/framework with switch shooting, not the historical experimental 0.4/D52 DLL warned against below. The installed 0.3.1 remains unchanged. Older notes below are preserved as history; use the new release handover for current build/stage status.
+
+# RailRider rifle framework checkpoint — 2 November 2026
+
+## Current: 0.3.1 generic profiles + retained hunting API
+
+James authorized Derry-22 integration through this framework. Normal source now has generic externally registered RifleProfile values, clip registration, public GltfLoader, profile-owned audio directories and shared profile-specific controller/projectiles. No D52 factory/tuning/assets or registration was added to RailRider.Main. DV Hunting owns Dad's Derry-22 Magnum. Both the original two-argument Ballistics.Fire and ContactCallbacks ABI remain. Alt is reserved by the framework spawner so DV Hunting owns Alt+F8.
+
+The concurrent 0.3.1 rat-gallery animation-speed change in Main/RatGallery was preserved. A concurrently installed standalone build (381DC58681D8A267EC76BB95014D98F3EEEEA0B97DBAE42937C6F8C5297A7EBD) was compared against the integration build: all decompiled code identical, only AssemblyInformationalVersion repository metadata differs. Current installed integration-built framework SHA256 is A716E5033CCA50CA3B1AFACB0E76B9ACB5810A0DD5E0806FAAD99CD872F6F2F7. Its source project still builds normally; standalone build_out/ZIP from the concurrent task remains intact.
+
+DV Hunting 0.3.1 Derry-22 package/install includes framework 0.3.1; 20 runtime hashes verified at 01:32 UTC. Receipt `B:/GitHub repo/DV HUNTING/build/cat-alpha-031-derry22-install-receipt.json`; full prior mods backup `backups/20261102-013233-before-derry22-031`. Build zero warnings/errors; offline asset/contact checks92, compiled integration25, native cat save37 pass. No game launched. See `B:/GitHub repo/DV HUNTING/DERRY22_HANDOFF.md`. Earlier 0.3.0 notes and hashes below are historical, superseded by this checkpoint.
+
+James directed that the D52/Sidelever rifle be removed from RailRider 0.4 and preserved under DV Hunting for later integration. RailRider 0.3+ becomes the rifle-framework dependency.
+
+Current source is based on original 0.3 HEAD `c3ee490` (BB rifle, rack, rat gallery, props). Seven shared C# files and version/readme metadata were restored from that baseline after preserving the entire current source and diff. The proven optional `ContactCallbacks.cs` and callback-enabled `Ballistics.cs` are now in this ordinary source project so a normal build retains hunting support. `GltfLoader.cs` and original framework assets remain. Unrelated Nexus description/permissions edits were not reset. Git history/index were not rewritten.
+
+Required compatibility contract, in addition to UMM version >=0.3.0:
+
+`RailRider.ContactCallbacks.Register(Action<Vector3> discharged, Func<Collider, Vector3, Vector3, bool> impact)` returns an IDisposable registration. Native shot discharge calls `NotifyDischarged`; a contact is offered before ordinary impact handling. No registration leaves stock behaviour unchanged. A handled contact retains the existing one-consumption behaviour and skips native duplicate impact processing.
+
+The installed DLL is the previously verified callback-enabled 0.3 binary, SHA256 `614134BAB3F79EDBA001A957655360C1D51DAC109DC5C0A91BF091CA9D1A225C`. It is **not** the original unpatched 0.3 release ZIP DLL. A version number alone is not sufficient: future builds must preserve the callback API. Do not install the removed 0.4 DLL.
+
+D52 content/source/authoring now lives at `B:/GitHub repo/DV HUNTING/parts/d52-sidelever`; see its README and migration manifests. D52 is not registered by this framework or current DV Hunting. Existing D52 saved items were not edited; later DV Hunting integration must review the original item identity deliberately.
+
+The source project compiles successfully with zero warnings/errors (`B:/GitHub repo/DV HUNTING/build/railrider-framework-source-check.log`). That source-check DLL was not substituted for the established installed binary. Normal `build.ps1` remains the packaging entrypoint; it never installs. The staged `build_out/RailRider` package has also been restored to the verified framework binary/metadata and has no D52 assets. Generated old `bin/obj` files are not authoritative packages; build before using generated outputs.
+
+DV Hunting's integration project now compiles these normal framework sources directly rather than injecting duplicate Ballistics/ContactCallbacks files. Its legacy Build.ps1 guard expects the promoted callback Ballistics hash and still must be reviewed for future framework changes. Do not rebuild unchanged rabbit assets merely to update this handover.
+
+Backups of installed RailRider 0.4, cat 0.2.1 and the prior staged framework package: `B:/GitHub repo/DV HUNTING/backups/20261102-002845-railrider-framework-split`. James owns gameplay testing; no DV launch or save editing was performed.

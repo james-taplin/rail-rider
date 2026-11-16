@@ -1,9 +1,15 @@
-Rail-Rider plinking rifle - 0.3.1 BETA (UMM)
+Rail-Rider plinking rifle - 0.4.0 BETA (UMM)
 
 A lever-action BB rifle for plinking, plus a cab rifle rack, six generic cans and a breakable green glass bottle.
 Beta: expect rough edges. Hand-built props and no hand model. Includes the adult rifle model and 40 firing, cocking, shake and impact sound clips.
 
-WHAT IS NEW IN 0.3.1
+WHAT IS NEW IN 0.4.0
+- Shoot the upper direction plates of stock switch signs to change the points, like the shootable switches in Half-Life's On A Rail. The shot must reach the plate; posts, nearby empty space and shots blocked by nearer solid scenery do not count.
+- Uses DV's normal switching operation, permission checks, animation, sound and junction save handling. There is no added occupied-track interlock.
+- Rail-Rider owns switch shooting and works without DV Hunting. Other rifles using Rail-Rider's projectile framework can use it too. Disable it with "Shoot upper switch signs to change the points" in the UMM panel.
+- Offline build, native-scene calibration and isolated Unity physics checks passed. Actual gameplay, Mapify/DV Signals coexistence and save/reload acceptance await James's testing.
+
+WHAT WAS NEW IN 0.3.1
 - Rat gallery: the rats drop, the reset disc swings and the rats pop back up noticeably faster (1.8x). Adjustable in the mod panel (Rat gallery animation speed).
 
 WHAT WAS NEW IN 0.3.0
@@ -46,7 +52,7 @@ SAVES / CLEAN-UP
 
 BEHAVIOUR
 - 4.5 mm steel BB, 90 m/s, real air drag and gravity, zeroed for 15 m. It takes real time to arrive (about 0.18 s to 15 m).
-- Hits push small props at the contact point (boosted well beyond real BB force for gameplay). Locos, heavy things and scenery only stop the shot.
+- Hits push small props at the contact point (boosted well beyond real BB force for gameplay). Locos, heavy things and scenery stop the shot. Upper switch-sign plates request normal native switching when the feature is enabled.
 - The glass bottle shatters when hit or knocked hard.
 
 KNOWN ISSUES / PLEASE REPORT

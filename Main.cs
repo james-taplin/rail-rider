@@ -31,6 +31,7 @@ namespace RailRider
         public float shakeAccel = 22f;      // m/s^2 of rifle acceleration (game space) above which it rattles
         public float impactSpeed = 1.0f;    // m/s relative collision speed above which a loose rifle rattles
         public bool motionRattle = true;
+        public bool shootSwitchSigns = true; // upper switch sign hits request normal native switching
         public bool scatter = true;         // random cans/bottles near stations (never saved, removed again when you leave)
         public bool debugSpawn = true;      // F8 = spawn a Rail-Rider at your feet, Shift+F8 = rack
         public string spawnKey = "F8";
@@ -50,11 +51,12 @@ namespace RailRider
             S = UnityModManager.ModSettings.Load<Settings>(entry);
             entry.OnGUI = _ => DrawGui();
             entry.OnSaveGUI = e => S.Save(e);
-            entry.OnUnload = _ => { harmony?.UnpatchAll(entry.Info.Id); return true; };
+            entry.OnUnload = _ => { harmony?.UnpatchAll(entry.Info.Id); SwitchSigns.Dispose(); return true; };
             try
             {
                 harmony = new Harmony(entry.Info.Id);
                 harmony.PatchAll(Assembly.GetExecutingAssembly());
+                SwitchSigns.Initialize();
                 // Inject our code-built items into Custom Item Mod's list just before it finalises the shop.
                 harmony.Patch(AccessTools.Method(typeof(ItemModsFinder), "FinalizeItems"),
                     prefix: new HarmonyMethod(typeof(Main), nameof(BeforeFinalize)));
@@ -65,6 +67,7 @@ namespace RailRider
             {
                 entry.Logger.LogException("RailRider failed to load", ex);
                 harmony?.UnpatchAll(entry.Info.Id);
+                SwitchSigns.Dispose();
                 return false;
             }
             Log("loaded");
@@ -98,6 +101,7 @@ namespace RailRider
             S.aimNearClip = Slider("Camera near clip while aiming (m)", S.aimNearClip, 0.005f, 0.1f);
             S.ratSpeed = Slider("Rat gallery animation speed (x)", S.ratSpeed, 0.5f, 4f);
             S.motionRattle = GUILayout.Toggle(S.motionRattle, "Rattle when shaken / turned quickly");
+            S.shootSwitchSigns = GUILayout.Toggle(S.shootSwitchSigns, "Shoot upper switch signs to change the points");
             S.shakeAccel = Slider("Shake threshold (m/s^2)", S.shakeAccel, 5f, 80f);
             S.scatter = GUILayout.Toggle(S.scatter, "Scatter cans/bottles near stations (not saved; removed when you leave)");
             GUILayout.Space(6);

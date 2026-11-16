@@ -4,6 +4,7 @@ build_out/
 *.zip
 *.blend1
 __pycache__/
+tests/UnityProject/
 # reference material and heavy previews (not shipped, some is third-party photography)
 Models/Research_Red_Ryder/
 Models/Preview_*/

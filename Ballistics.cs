@@ -79,7 +79,11 @@ namespace RailRider
             // Bore check: if the barrel is buried in geometry the shot dies at the surface.
             var shot = new Shot { pos = M, start = M, rc = rc, drag = pr.DragK, mass = pr.ProjectileMass, boost = pr.PowerBoost,
                                   maxDv = pr.MaxDeltaV, maxMass = pr.MaxTargetMass, radius = pr.Radius };
-            if (Cast(rc, C, M, shot.radius, out var boreHit)) { Impact(boreHit, M - C, 0f, 0f, shot); return; }
+            if (Cast(rc, C, M, shot.radius, out var boreHit))
+            {
+                if (!SwitchSigns.TryImpact(boreHit)) Impact(boreHit, M - C, 0f, 0f, shot);
+                return;
+            }
 
             // Launch a live projectile. It leaves at muzzle speed PLUS the shooter's own velocity (so a BB fired inside a
             // moving cab travels with the cab), then flies in real game time: 0.17 s to 15 m at ~90 m/s.
@@ -123,7 +127,7 @@ namespace RailRider
                     s.age += h;
                     if (Cast(s.rc, p0, s.pos, s.radius, out var hit))
                     {
-                        if (!ContactCallbacks.OfferImpact(hit.collider, hit.point, (s.pos - p0).normalized))
+                        if (!SwitchSigns.TryImpact(hit) && !ContactCallbacks.OfferImpact(hit.collider, hit.point, (s.pos - p0).normalized))
                             Impact(hit, v0 - s.inherit, (hit.point - s.start).magnitude, s.age, s);
                         done = true;
                     }
@@ -139,15 +143,19 @@ namespace RailRider
             Vector3 d = b - a; float len = d.magnitude;
             if (len < 1e-5f) return false;
             int n = Physics.SphereCastNonAlloc(a, radius, d / len, buf, len, Mask(), QueryTriggerInteraction.Ignore);
+            var results = buf;
+            if (n == buf.Length) { results = Physics.SphereCastAll(a, radius, d / len, len, Mask(), QueryTriggerInteraction.Ignore); n = results.Length; }
             float bestD = float.MaxValue; bool found = false;
             for (int i = 0; i < n; i++)
             {
-                var h = buf[i];
+                var h = results[i];
                 if (h.collider == null || (rc != null && h.collider.transform.IsChildOf(rc.RifleTransform))) continue;
                 if (h.distance <= 0f && h.point == Vector3.zero) continue; // started inside this collider
                 if (h.distance < bestD) { bestD = h.distance; best = h; found = true; }
             }
-            return found;
+            // A solid at the same distance wins. Only Rail-Rider's own sign triggers
+            // participate; native laser targets and other interaction triggers stay ignored.
+            return SwitchSigns.Cast(a, radius, d / len, len, ref best, bestD) || found;
         }
 
         static string Path(Transform t)
