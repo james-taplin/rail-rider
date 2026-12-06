@@ -1,5 +1,13 @@
 # Rail-Rider adult model review
 
+## Rail-Rider 0.4.1 barrel-band fit
+
+The shipped `Models/rail_rider_rifle.glb`, editable `rail_rider_adult.blend` and `build_adult.py` now use a band fitted over the barrel and beneath the wooden forearm. The two rims follow the local forearm taper and keep the original placement and width along the barrel. The release GLB incorporates only the band mesh export. Other geometry, materials, textures and gameplay nodes retain their existing data.
+
+Blender close-ups from above and below show the wrap. Checks of the shipped GLB sampled five cross-sections across the band and found at least 0.90 mm of outer coverage in the sampled directions. In Derail Valley, James can confirm the band shows continuously across the barrel crown and underneath the forearm when inspecting the rifle from both angles.
+
+## Original adult model review
+
 Status: actual Blender model and review GLB built, not installed or promoted to release Models. James requested previews before final build. The 0.1.0 release assets are unchanged. Current work incorporates his review corrections: centred smaller logo, irregular grain, rounded stock, fitted buttplate, receiver-slot attachment and a flatter double-loop lever.
 
 ## Deliverables

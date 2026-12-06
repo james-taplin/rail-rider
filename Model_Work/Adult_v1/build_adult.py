@@ -200,15 +200,24 @@ def tube(name,z0,z1,y,r,inner,mat):
     o=mesh(name,vs,fs,mat)
     for f in o.data.polygons: f.use_smooth=f.index<n or 2*n<=f.index<3*n
     return o
-tube('Barrel - recessed muzzle',.066,.484,.023,.008,.00225,steel)
+barrel_y, barrel_radius = .023, .008
+tube('Barrel - recessed muzzle',.066,.484,barrel_y,barrel_radius,.00225,steel)
 cyl('BB reserve tube',(0,.005,.276),.008,.398,'z',steel,48)
 # Forearm with a rounded rectangular cross-section, snug against receiver.
+forearm_sections = [
+    (.079,.012,.014,-.006), (.088,.016,.016,-.008), (.105,.017,.017,-.009),
+    (.235,.017,.017,-.009), (.261,.016,.016,-.008), (.271,.014,.014,-.007),
+]
+def forearm_ring(w, h, cy):
+    for i in range(24):
+        a = 2 * math.pi * i / 24
+        co, si = math.cos(a), math.sin(a)
+        yield (w * math.copysign(abs(co)**.55, co),
+               cy + h * math.copysign(abs(si)**.55, si))
+
 def forearm():
-    vs=[]; n=24
-    for z,w,h,cy in [(.079,.012,.014,-.006),(.088,.016,.016,-.008),(.105,.017,.017,-.009),(.235,.017,.017,-.009),(.261,.016,.016,-.008),(.271,.014,.014,-.007)]:
-        for i in range(n):
-            a=2*math.pi*i/n; co=math.cos(a); si=math.sin(a)
-            vs.append((w*math.copysign(abs(co)**.55,co),cy+h*math.copysign(abs(si)**.55,si),z))
+    n=24
+    vs=[(x,y,z) for z,w,h,cy in forearm_sections for x,y in forearm_ring(w,h,cy)]
     fs=[]
     for j in range(5):
         for i in range(n): fs.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
@@ -217,13 +226,25 @@ def forearm():
     for f in ob.data.polygons: f.use_smooth=f.index<5*n
     wood_uv(ob); return ob
 forearm()
-# Band is an actual thin strap around wood, not an oversized cylinder.
+# Fit each rim to the combined forearm and barrel silhouette at that depth.
 def band():
-    n=32; vs=[]
-    for z,w,h in [(.249,.018,.020),(.257,.018,.020),(.257,.0169,.0189),(.249,.0169,.0189)]:
-        for i in range(n):
-            a=i*2*math.pi/n; co=math.cos(a); si=math.sin(a)
-            vs.append((w*math.copysign(abs(co)**.6,co),-.003+h*math.copysign(abs(si)**.6,si),z))
+    n=32
+    step=2*math.pi/n
+    directions=[(math.cos(i*step), math.sin(i*step)) for i in range(n)]
+    vs=[]
+    # Seat the inner rim slightly into the silhouette to avoid a visible gap.
+    for z, offset in [(.249,.0009), (.257,.0009), (.257,-.0002), (.249,-.0002)]:
+        lower, upper = next((a,b) for a,b in zip(forearm_sections,forearm_sections[1:])
+                            if a[0] <= z <= b[0])
+        t = (z-lower[0])/(upper[0]-lower[0])
+        wood_outline = list(forearm_ring(*(a+t*(b-a) for a,b in zip(lower[1:],upper[1:]))))
+        support = [max(max(dx*x+dy*y for x,y in wood_outline), dy*barrel_y+barrel_radius)
+                   + offset for dx,dy in directions]
+        # Intersect adjacent tangent lines so the outer rim encloses both parts.
+        for i, (dx,dy) in enumerate(directions):
+            distance = support[i]
+            along = (support[(i+1)%n] - distance*math.cos(step))/math.sin(step)
+            vs.append((distance*dx-along*dy, distance*dy+along*dx, z))
     fs=[]
     for j in range(4):
         for i in range(n): fs.append((j*n+i,j*n+(i+1)%n,((j+1)%4)*n+(i+1)%n,((j+1)%4)*n+i))

@@ -1,11 +1,11 @@
-# Rail-Rider (Derail Valley plinking rifle + cab rack) 0.4.0 beta
+# Rail-Rider (Derail Valley plinking rifle + cab rack) 0.4.1 beta
 
 A Red Ryder-style lever-action BB rifle, a buyable cab rifle rack, six generic cans and a breakable green glass bottle.
 Needs Unity Mod Manager and Custom Item Mod 0.2.0 (`custom_item_mod`). Beta: tested in game by the author only; see `README_BETA.txt` for what is still unproven.
 
 ## Build and package
 `powershell -File build.ps1` builds Release and assembles `build_out\RailRider\` (DLL, Info.json, `Models`, `Audio`). It never installs.
-For a separate versioned stage use `-OutputRoot build_out\0.4.0`. After a successful unchanged Release build, `-PackageOnly` packages that DLL without rebuilding; it rejects a mismatched assembly version or newer source. The package includes the beta readme and licence.
+For a separate versioned stage use `-OutputRoot build_out\0.4.1`. After a successful unchanged Release build, `-PackageOnly` packages that DLL without rebuilding; it rejects a mismatched assembly version or newer source. The package includes the beta readme and licence.
 Install = copy that folder to `<Derail Valley>\Mods\RailRider` with the game closed, and delete any stale `*.cache` there.
 The compiled DLL references the game's assemblies via `DVRoot` (default `B:\SteamLibrary\steamapps\common\Derail Valley`); pass `-DVRoot` to `build.ps1` to change it.
 

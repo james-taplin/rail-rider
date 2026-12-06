@@ -1,9 +1,12 @@
-Rail-Rider - 0.4.0 BETA
+Rail-Rider - 0.4.1 BETA
 
 A lever-action BB rifle, cab rack and resettable rat gallery for Derail Valley.
 Buy them in the shops, or plink at the cans and bottles scattered near stations.
 
-NEW IN 0.4.0
+NEW IN 0.4.1
+Refitted the front barrel band to wrap around the barrel and the wooden forearm.
+
+ADDED IN 0.4.0
 Shoot switch signs to change the points, inspired by Half-Life's On A Rail.
 Aim for the upper sign plates. You can turn this feature off in the mod settings.
 
