@@ -1,10 +1,13 @@
-Rail-Rider - 0.4.1 BETA
+Rail-Rider - 0.5.0 BETA
 
-A lever-action BB rifle, cab rack and resettable rat gallery for Derail Valley.
+A lever-action BB rifle, a side-lever air rifle, a cab rack and a resettable
+rat gallery for Derail Valley.
 Buy them in the shops, or plink at the cans and bottles scattered near stations.
 
-NEW IN 0.4.1
-Refitted the front barrel band to wrap around the barrel and the wooden forearm.
+NEW IN 0.5.0
+Dad's Derry-22 Magnum is available in shops for $3,000. It uses the same
+controls as the BB rifle. Cocking engages the safety, and raising the rifle
+releases it. Both rifles fit the cab rack.
 
 ADDED IN 0.4.0
 Shoot switch signs to change the points, inspired by Half-Life's On A Rail.
@@ -38,6 +41,7 @@ clear loose Rail-Rider items.
 
 DEBUG SPAWNING
 - F8: rifle and a target line-up
+- Alt+F8: Dad's Derry-22 Magnum
 - Shift+F8: rack
 - Ctrl+F8: rat gallery
 - F7: one of each can and a bottle

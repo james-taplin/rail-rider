@@ -1,11 +1,11 @@
-# Rail-Rider (Derail Valley plinking rifle + cab rack) 0.4.1 beta
+# Rail-Rider (Derail Valley plinking rifles + cab rack) 0.5.0 beta
 
-A Red Ryder-style lever-action BB rifle, a buyable cab rifle rack, six generic cans and a breakable green glass bottle.
+A lever-action BB rifle, Dad's Derry-22 Magnum side-lever air rifle, a cab rack, a resettable rat gallery and scatter targets.
 Needs Unity Mod Manager and Custom Item Mod 0.2.0 (`custom_item_mod`). Beta: tested in game by the author only; see `README_BETA.txt` for what is still unproven.
 
 ## Build and package
 `powershell -File build.ps1` builds Release and assembles `build_out\RailRider\` (DLL, Info.json, `Models`, `Audio`). It never installs.
-For a separate versioned stage use `-OutputRoot build_out\0.4.1`. After a successful unchanged Release build, `-PackageOnly` packages that DLL without rebuilding; it rejects a mismatched assembly version or newer source. The package includes the beta readme and licence.
+For a separate versioned stage use `-OutputRoot build_out\0.5.0`. After a successful unchanged Release build, `-PackageOnly` packages that DLL without rebuilding. It requires an up-to-date assembly at the package version. If the offline Unity fixture is present and MSBuild resolves its `Assembly-CSharp.dll`, set `$env:AssemblySearchPath_UseCandidateAssemblyFiles = 'false'` before building.
 Install = copy that folder to `<Derail Valley>\Mods\RailRider` with the game closed, and delete any stale `*.cache` there.
 The compiled DLL references the game's assemblies via `DVRoot` (default `B:\SteamLibrary\steamapps\common\Derail Valley`); pass `-DVRoot` to `build.ps1` to change it.
 
@@ -17,7 +17,7 @@ The compiled DLL references the game's assemblies via `DVRoot` (default `B:\Stea
 - `CODEX_*_BRIEF.md` - briefs given to Codex for the model and icons.
 
 ## Controls (UMM panel can rebind)
-Y raise/lower, U cock, left click fire, Shift while aiming = subtle zoom. F8 debug spawn (rifle + targets), Shift+F8 rack, Ctrl+F8 rat gallery, F7 one of each prop.
+Y raise/lower, U cock, left click fire, Shift while aiming = subtle zoom. F8 debug spawns the BB rifle and targets, Alt+F8 the Derry-22, Shift+F8 the rack, Ctrl+F8 the rat gallery and F7 one of each prop.
 
 ## Design
 - Items are built in code (no asset bundle) and injected into Custom Item Mod's item list.
@@ -42,11 +42,12 @@ Scaled against DV's own General Store items, read from the game's scene data: Ha
 | Item | Price | In hammers | In soldering guns |
 |---|---|---|---|
 | Rail-Rider rifle | $1,500 | 5 | 0.3 |
+| Dad's Derry-22 Magnum | $3,000 | 10 | 0.6 |
 | Rail-Rider rifle rack | $600 | 2 | 0.12 |
 | Rail-Rider rat gallery | $900 | 3 | 0.18 |
 
 Cans and bottles are never sold (litter only); their listed prices ($5, $8) are unused.
 
 ## Hunting framework handover
-See FRAMEWORK_HANDOFF.md. The callback-enabled 0.3 framework is the dependency for DV Hunting; D52 content and its authoring/source were moved to B:/GitHub repo/DV HUNTING/parts/d52-sidelever for later integration.
+Rail-Rider 0.5.0 includes the Derry-22 as a separate shop item. It preserves the original item name and resource path for existing saves. With DV Hunting 0.8.0 also loaded, its earlier item registration takes precedence. See [the framework handover](FRAMEWORK_HANDOFF.md) for provenance and validation.
 

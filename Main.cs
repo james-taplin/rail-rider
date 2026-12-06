@@ -124,7 +124,7 @@ namespace RailRider
             }
             if (clearResult != null) GUILayout.Label("Last clear: " + clearResult);
             GUILayout.Space(6);
-            S.debugSpawn = GUILayout.Toggle(S.debugSpawn, "Debug spawn key (F8 rifle, Shift+F8 rack)");
+            S.debugSpawn = GUILayout.Toggle(S.debugSpawn, "Debug spawning (F8 Rail-Rider, Alt+F8 Derry-22, Shift+F8 rack)");
             S.verbose = GUILayout.Toggle(S.verbose, "Verbose log (hits, state changes)");
         }
 

@@ -25,6 +25,13 @@ namespace RailRider
             Clips[profile.Id] = clips;
         }
 
+        internal static void Unregister(RifleProfile profile)
+        {
+            if (!profiles.TryGetValue(profile.Id, out var current) || !ReferenceEquals(current, profile)) return;
+            profiles.Remove(profile.Id);
+            Clips.Remove(profile.Id);
+        }
+
         public static RifleProfile Get(string id)
         {
             if (!string.IsNullOrEmpty(id) && id != RailRiderId)

@@ -1,4 +1,16 @@
-# Current checkpoint — 16 November 2026: Rail-Rider 0.4.0
+# Rail-Rider 0.5.0 Derry-22 integration
+
+Rail-Rider registers Dad's Derry-22 Magnum through Custom Item Mod and uses the existing rifle controller, rack, projectile and contact callbacks. The BB rifle and its 0.4.1 band repair remain part of the package. The Derry-22 retains its original Custom Item Mod name and resource path, `dvhunting.derry22` profile key, shop price and profile settings.
+
+The shipped model, icon and seven sounds came from `B:/GitHub repo/DV HUNTING/parts/d52-sidelever` at DV Hunting commit `03eade2d5a5cf7c019825f4973e84c6e1a34507e`. The matching James Taplin MIT licence is included with Rail-Rider. Editable art remains in that source project.
+
+DV Hunting 0.8.0 registers the same item at normal Harmony priority. Rail-Rider runs its Derry-22 registration later and checks the CIM list before building its own. The registrar that supplied the item also supplies Alt+F8. This preserves the existing Hunting release and keeps Rail-Rider usable on its own.
+
+The Release build passed with zero warnings or errors. An isolated Unity 2019.4.40f1 Play Mode fixture passed 33 checks with real Harmony, the two registration implementations, the model and its clips. Game item services were substituted. The fixture covered single registration in both configurations, repeat finalization, resource identity, rack metadata, icon decoding and WAV format. The 84 files in the 0.5.0 ZIP matched the staged files.
+
+James owns gameplay acceptance. Check shop stock and price, existing saved rifle restoration, carry/aim/cock/fire and safety animation, accessory sounds, rack fit and an Alt+F8 spawn in a loaded game. With both mods enabled, check that the shop carries one Derry-22 entry and a shot reaches Hunting's animal contact callback.
+
+# Historical checkpoint — 16 November 2026: Rail-Rider 0.4.0
 
 See `RELEASE_0.4.0.md` for the implemented Rail-Rider-owned switch-sign feature, offline evidence, staged package and James-owned gameplay checks. Following James's separate instruction, 0.4.0 was installed at 00:34 UK on 16 November with DV confirmed closed; 75 payload hashes verified, prior installation backed up and settings preserved. No game launch, gameplay testing or publication was performed. Public rifle/profile/contact APIs remain; Hunting is a dependent consumer, not the owner of switch shooting. Its separate build hash/fixture pins and hard-coded integration assembly version need review before its next rebuild; they were not changed here.
 

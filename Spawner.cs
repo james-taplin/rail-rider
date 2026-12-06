@@ -1,4 +1,7 @@
+using DV;
 using DV.InventorySystem;
+using DV.UI;
+using DV.Utils;
 using UnityEngine;
 
 namespace RailRider
@@ -19,7 +22,11 @@ namespace RailRider
             if (!Main.S.debugSpawn) return;
             if (Input.GetKeyDown(KeyCode.F7)) { SpawnProps(); return; }
             if (!Input.GetKeyDown(Main.Key(Main.S.spawnKey, KeyCode.F8))) return;
-            if (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) return; // reserved for content mods
+            if (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt))
+            {
+                if (Derry22Factory.OwnsRegistration) SpawnDerry22();
+                return;
+            }
             bool rack = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
             bool gallery = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
             var cam = PlayerManager.PlayerCamera;
@@ -36,6 +43,34 @@ namespace RailRider
             var ib = go.GetComponent<DV.CabControls.ItemBase>();
             if (ib != null) DV.Utils.SingletonBehaviour<StorageController>.Instance.AddItemToWorldStorage(ib);
             Main.Log("spawned " + go.name + " at " + p);
+        }
+
+        static void SpawnDerry22()
+        {
+            if (!WorldStreamingInit.IsLoaded || UnloadWatcher.isUnloading || FastTravelController.IsFastTravelling ||
+                !PlayerManager.PlayerTransform || Cursor.lockState != CursorLockMode.Locked) return;
+            var app = SingletonBehaviour<AppUtil>.Instance;
+            var canvas = SingletonBehaviour<ACanvasController<CanvasController.ElementType>>.Instance;
+            if (!app || app.IsTimePaused || !canvas ||
+                canvas.IsOn(CanvasController.ElementType.Blockers | CanvasController.ElementType.Hotbar)) return;
+
+            var cam = PlayerManager.PlayerCamera;
+            var parent = WorldMover.OriginShiftParent;
+            if (!cam || !parent) return;
+            var prefab = Resources.Load<GameObject>(Derry22Factory.ResourcePath);
+            if (!prefab) { Main.Warn("spawn: Derry-22 prefab not registered"); return; }
+
+            var forward = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;
+            if (forward.sqrMagnitude < .01f) forward = Vector3.forward;
+            var point = cam.transform.position + forward * .8f;
+            if (Physics.Raycast(point + Vector3.up * .5f, Vector3.down, out var hit, 3f, ~0, QueryTriggerInteraction.Ignore))
+                point = hit.point + Vector3.up * .25f;
+            var go = Instantiate(prefab, point, Quaternion.LookRotation(forward), parent);
+            var spec = go.GetComponent<InventoryItemSpec>();
+            if (spec) spec.BelongsToPlayer = true;
+            var item = go.GetComponent<DV.CabControls.ItemBase>();
+            if (item) SingletonBehaviour<StorageController>.Instance.AddItemToWorldStorage(item);
+            Main.Log("spawned " + Derry22Factory.ItemName);
         }
 
         // Ctrl+F8: one rat gallery on the floor 1.2 m ahead, facing you.
