@@ -1,37 +1,56 @@
 # Rail-Rider (Derail Valley plinking rifles + cab rack) 0.5.0 beta
 
 A lever-action BB rifle, Dad's Derry-22 Magnum side-lever air rifle, a cab rack, a resettable rat gallery and scatter targets.
-Needs Unity Mod Manager and Custom Item Mod 0.2.0 (`custom_item_mod`). Beta: tested in game by the author only; see `README_BETA.txt` for what is still unproven.
+Requires Unity Mod Manager and Custom Item Mod 0.2.0 (`custom_item_mod`).
+
+## Install
+
+With Derail Valley closed, install the ZIP from [GitHub Releases](https://github.com/james-taplin/rail-rider/releases) through Unity Mod Manager, or extract its `RailRider` folder into the game's `Mods` folder.
+
+## What's new in 0.5.0
+
+- Dad's Derry-22 Magnum is available in shops for $3,000. It uses Claude's revised model materials and fits the existing cab rack. Lower the rifle and click the rack to mount it.
+- Either rifle can change the points by hitting an upper plate on a stock switch sign. Both use the same plate hit tolerance and respect the game's switching permissions and the UMM setting.
+- Close BB hits can topple cans and bottles. Distant BB hits nudge cans and plink off bottles. Derry-22 hits shatter bottles and transfer more momentum to cans up close.
+- Paper and unidentified surfaces use a neutral dirt thud. The Rail-Rider's shake, handling and bump rattles play 20% higher.
 
 ## Build and package
 `powershell -File build.ps1` builds Release and assembles `build_out\RailRider\` (DLL, Info.json, `Models`, `Audio`). It never installs.
 For a separate versioned stage use `-OutputRoot build_out\0.5.0`. After a successful unchanged Release build, `-PackageOnly` packages that DLL without rebuilding. It requires an up-to-date assembly at the package version. If the offline Unity fixture is present and MSBuild resolves its `Assembly-CSharp.dll`, set `$env:AssemblySearchPath_UseCandidateAssemblyFiles = 'false'` before building.
-Install = copy that folder to `<Derail Valley>\Mods\RailRider` with the game closed, and delete any stale `*.cache` there.
+For a manual build install, copy the staged `RailRider` folder to the game's `Mods` directory with the game closed and remove any stale `RailRider.dll.*.cache` in the mod folder.
 The compiled DLL references the game's assemblies via `DVRoot` (default `B:\SteamLibrary\steamapps\common\Derail Valley`); pass `-DVRoot` to `build.ps1` to change it.
 
 ## Layout
-- `*.cs` - the mod. `Factories.cs` builds the items, `RifleController.cs` is the rifle state machine, `Ballistics.cs` the live BB, `Scatter.cs` the litter, `Props.cs` the cans and bottle.
-- `Models/` - shipped art: `rail_rider_rifle.glb`, `rail_rider_rack.glb`, `rail_rider_inventory.png`, `icons/`.
+- `*.cs` - the mod. `Factories.cs` and `Derry22Factory.cs` build the rifles and rack, `RifleController.cs` handles rifle states, and `Ballistics.cs` handles live projectiles and impacts.
+- `Models/` - shipped art, including `rail_rider_rifle.glb`, `sidelever52.glb`, the rack and item icons.
 - `Audio/` - shipped sounds (16-bit mono WAV). Any can be replaced by the player.
 - `Model_Work/`, `Audio_Work/`, `Models/*.py` - Codex's Blender and audio source scripts for the shipped art and sounds.
 - `CODEX_*_BRIEF.md` - briefs given to Codex for the model and icons.
 
-## Controls (UMM panel can rebind)
-Y raise/lower, U cock, left click fire, Shift while aiming = subtle zoom. F8 debug spawns the BB rifle and targets, Alt+F8 the Derry-22, Shift+F8 the rack, Ctrl+F8 the rat gallery and F7 one of each prop.
+## Controls
+
+Press **Y** to raise or lower, **U** to cock, and **left click** to fire. Hold **Shift** while aiming to zoom. The Derry-22's automatic safety releases when you raise it. Rifle keys and the debug spawning toggle are in the UMM panel.
+
+| Debug keys | Spawns |
+|---|---|
+| F8 | Rail-Rider BB rifle and a line-up of targets |
+| Alt+F8 | Dad's Derry-22 Magnum |
+| Shift+F8 | Rifle rack |
+| Ctrl+F8 | Rat gallery |
+| F7 | One of each can and a bottle |
 
 ## Design
 - Items are built in code (no asset bundle) and injected into Custom Item Mod's item list.
 - Model contract is `RifleRefs` (Lever, RearSight, FrontSight, Muzzle, Chamber, RackDock named nodes in the GLB).
 - Rack = native `GadgetWithSnapPoint` + `SnapPointGadget` (LongCylinder). DV's own snap code handles parenting and save/load of the rifle-on-rack link.
 - Cocked state is saved in the rifle's save data (`rrCocked`). Props and scatter are created with `BelongsToPlayer = false`, so they are never saved.
-- BB is a live projectile (gravity, drag, travel time), zeroed for 15 m.
-- Shoot either upper plate of a stock switch sign to request the normal native switch operation. Rail-Rider owns this feature; Hunting is optional and remains a dependent mod. Posts and nearby empty space do not count, and nearer solid impacts block the shot. Toggle it in the UMM panel.
-- Switch-sign hitboxes follow the native sign and cover the four stock layouts. Replaced meshes with different bounds are skipped. Switching restrictions remain native; no occupied-track interlock is added.
+- Both rifles simulate projectile travel, gravity and drag. The default zeros are 15 m for the Rail-Rider and 25 m for the Derry-22.
+- Switch-sign hitboxes cover the upper plates on the four stock layouts. Nearer solid objects block a shot. The game applies its normal switching rules.
 
 ## Offline validation
 `tests/Run-OfflineChecks.ps1` creates an ignored, isolated Unity 2019.4.40f1 Play Mode physics fixture using exact copies of the projectile/profile/callback/sign-target sources. DV switch/item services and presentation are substituted; this is not a game session. `-Baseline` checks the original projectile source at `0ad22ce` first. No game assets or assemblies are committed or packaged with the tests.
 
-`tests/validate_native_signs.py` reads the installed railway scene using locally installed UnityPy, checks all four stock sign layouts and calibration, and exports no game geometry. See `RELEASE_0.4.0.md` for evidence and the checks awaiting James in DV.
+`tests/validate_native_signs.py` reads the installed railway scene using locally installed UnityPy and checks all four stock sign layouts and calibration. See [the framework handover](FRAMEWORK_HANDOFF.md) for 0.5.0 verification and outstanding in-game checks.
 
 ## Licence
 MIT, see `LICENSE`. Requires Custom Item Mod by Tostiman, which has its own licence and is not included here.
