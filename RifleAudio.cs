@@ -45,6 +45,8 @@ namespace RailRider
             bool timed = k == Kind.Cock && !string.IsNullOrEmpty(prefix);
             float basePitch = k == Kind.Equip ? 1.15f : k == Kind.PutDown ? 1.08f : k == Kind.Impact ? 1.1f : 1f;
             if (!string.IsNullOrEmpty(prefix)) basePitch = 1f; // prefixed sets are recorded at their own pitch
+            if (rc.Profile.Id == RifleProfile.RailRiderId && (k == Kind.Shake || k == Kind.Equip || k == Kind.PutDown || k == Kind.Impact))
+                basePitch *= 1.2f;
             src.pitch = timed ? 1f : basePitch * pitch * UnityEngine.Random.Range(0.95f, 1.05f);
             src.PlayOneShot(clip, (k == Kind.Fire ? 1.0f : k == Kind.Dry || k == Kind.Safety ? 0.5f : 0.8f) * Mathf.Clamp01(volume));
         }

@@ -173,14 +173,20 @@ namespace RailRider
             if (collider.GetComponentInParent<CanTarget>() != null) return RifleAudio.Kind.Can;
             if (collider.GetComponentInParent<TrainCar>() != null) return RifleAudio.Kind.Loco;
             var material = collider.sharedMaterial;
-            string surface = Path(collider.transform) + "/" + (material == null ? "" : material.name);
+            string materialName = material == null ? "" : material.name;
+            string surface = Path(collider.transform) + "/" + materialName;
+            if (surface.IndexOf("paper", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                surface.IndexOf("cardboard", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return RifleAudio.Kind.Thud;
             if (surface.IndexOf("brick", System.StringComparison.OrdinalIgnoreCase) >= 0)
                 return RifleAudio.Kind.Brick;
             if (collider.GetType().Name.Contains("Terrain")) return RifleAudio.Kind.Thud;
+            if (materialName.IndexOf("metal", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return RifleAudio.Kind.Tink;
             foreach (var w in WoodWords)
                 if (surface.IndexOf(w, System.StringComparison.OrdinalIgnoreCase) >= 0) return RifleAudio.Kind.Wood;
-            Main.Verbose("impact sound tink (no surface match) for " + surface);
-            return RifleAudio.Kind.Tink;
+            Main.Verbose("impact sound thud (no surface match) for " + surface);
+            return RifleAudio.Kind.Thud;
         }
 
         static void Impact(RaycastHit hit, Vector3 travel, float range, float age, Shot shot)
@@ -228,8 +234,9 @@ namespace RailRider
                 if (TrainCar.Resolve(rb.gameObject) != null || rb.isKinematic) rb = null;
             }
 
-            if (rb == null || rb.mass > shot.maxMass) { Main.Verbose($"hit (static/heavy) {what} layer={LayerMask.LayerToName(col.gameObject.layer)} range={range:0.0}m t={age:0.000}s rb={(rb == null ? "none" : rb.mass.ToString("0.00") + "kg kin=" + rb.isKinematic)} item={(itemBase != null)} path={Path(col.transform)}"); Fx.Impact(hit.point, hit.normal, ImpactSound(col)); return; }
-            Fx.Impact(hit.point, hit.normal, ImpactSound(col));
+            var impactSound = bottle != null ? RifleAudio.Kind.Tink : ImpactSound(col);
+            if (rb == null || rb.mass > shot.maxMass) { Main.Verbose($"hit (static/heavy) {what} layer={LayerMask.LayerToName(col.gameObject.layer)} range={range:0.0}m t={age:0.000}s rb={(rb == null ? "none" : rb.mass.ToString("0.00") + "kg kin=" + rb.isKinematic)} item={(itemBase != null)} path={Path(col.transform)}"); Fx.Impact(hit.point, hit.normal, impactSound); return; }
+            Fx.Impact(hit.point, hit.normal, impactSound);
             if (col.GetComponentInParent<CanTarget>() != null)
             {
                 if (shot.profileId == RifleProfile.RailRiderId)

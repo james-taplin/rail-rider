@@ -10,6 +10,7 @@ namespace RailRider
     static class SwitchSigns
     {
         const int TargetLayer = 2; // Unity's built-in Ignore Raycast
+        const float PlateHitRadius = .006f; // Give both rifles the original BB plate-hit tolerance.
         static readonly Dictionary<Collider, SwitchSignTarget> targets = new Dictionary<Collider, SwitchSignTarget>();
         static readonly RaycastHit[] hits = new RaycastHit[24];
 
@@ -61,6 +62,10 @@ namespace RailRider
         internal static bool Cast(Vector3 origin, float radius, Vector3 direction, float length, ref RaycastHit best, float limit)
         {
             if (!Main.S.shootSwitchSigns || targets.Count == 0) return false;
+            float plateRadius = Mathf.Max(radius, PlateHitRadius);
+            // Allow edge contact without giving the wider plate sweep a head start over solids.
+            limit -= plateRadius - radius;
+            radius = plateRadius;
             int n = Physics.SphereCastNonAlloc(origin, radius, direction, hits, length, 1 << TargetLayer, QueryTriggerInteraction.Collide);
             // NonAlloc has no nearest-hit guarantee when full. Never lose a nearer target
             // behind unrelated Ignore Raycast colliders in a crowded scene.

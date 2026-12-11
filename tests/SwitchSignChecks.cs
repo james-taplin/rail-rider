@@ -201,11 +201,41 @@ public static class SwitchSignChecks
         Shoot(point, Vector3.forward, 1.5f, profile: RifleProfile.Derry22Id);
         Check(visual.changes == 0 && Fx.impacts == 1, "saturated solid query still prevents shooting through nearer scenery"); Cleanup();
 
+        Setup(); visual = Sign(false, 0, out sign); SwitchSigns.Attach(visual);
+        var edge = new Vector3(-.2476f - .5816f / 2f - .005f, 3.57f, .04755f);
+        Shoot(edge, Vector3.forward, profile: RifleProfile.Derry22Id);
+        Check(visual.changes == 1 && Fx.lastKind == RifleAudio.Kind.Tink,
+              "Derry-22 uses the BB plate tolerance on a grazing hit"); Cleanup();
+
+        Setup(); visual = Sign(false, 0, out sign); SwitchSigns.Attach(visual);
+        Shoot(edge - Vector3.right * .005f, Vector3.forward, profile: RifleProfile.Derry22Id);
+        Check(visual.changes == 0 && Fx.impacts == 0, "Derry-22 still misses outside the shared plate tolerance"); Cleanup();
+
         Setup(); visual = Sign(false, 0, out sign);
         var harmony = new Harmony("railrider.offline.signchecks"); harmony.PatchAll(typeof(SwitchSigns).Assembly);
         visual.Start(); harmony.UnpatchAll("railrider.offline.signchecks");
         Shoot(point, Vector3.forward);
         Check(visual.changes == 1, "real Harmony Start postfix attaches a late-created native-style switch"); Cleanup();
+    }
+    static void ImpactSounds()
+    {
+        Setup(); var cup = Solid(Vector3.zero, "PaperCup");
+        cup.transform.SetParent(Child("wooden shelf", world.transform).transform);
+        Shoot(Vector3.zero, Vector3.forward);
+        Check(Fx.impacts == 1 && Fx.lastKind == RifleAudio.Kind.Thud, "paper prop uses neutral thud even under wood hierarchy");
+        Cleanup();
+
+        Setup(); Solid(Vector3.zero, "unidentified prop");
+        Shoot(Vector3.zero, Vector3.forward, profile: RifleProfile.Derry22Id);
+        Check(Fx.impacts == 1 && Fx.lastKind == RifleAudio.Kind.Thud, "unknown pellet impact uses neutral thud");
+        Cleanup();
+
+        Setup(); var metal = Solid(Vector3.zero).GetComponent<Collider>();
+        var material = new PhysicMaterial("Metal");
+        metal.sharedMaterial = material;
+        Shoot(Vector3.zero, Vector3.forward);
+        Check(Fx.impacts == 1 && Fx.lastKind == RifleAudio.Kind.Tink, "identified metal still rings");
+        Cleanup(); Object.DestroyImmediate(material);
     }
     static Rigidbody Target(string name, float height, float radius, float mass)
     {
@@ -323,7 +353,7 @@ public static class SwitchSignChecks
         {
             Check(Application.isPlaying && Application.unityVersion == "2019.4.40f1", "isolated Unity 2019.4.40f1 Play Mode physics fixture");
             Baseline();
-            if (!SessionState.GetBool("RailRider.BaselineOnly", false)) { Layouts(); EdgeCases(); CrowdedAndProfiles(); Plinking(); }
+            if (!SessionState.GetBool("RailRider.BaselineOnly", false)) { Layouts(); EdgeCases(); CrowdedAndProfiles(); ImpactSounds(); Plinking(); }
         }
         catch (Exception ex) { failures++; report.AppendLine("EXCEPTION " + ex); }
         finally { if (world) Cleanup(); }

@@ -1,5 +1,11 @@
 # Rail-Rider 0.5.0 Derry-22 integration
 
+## Pellet switch hits and impact audio
+
+Both rifles already routed switch plate contacts through the native switch operation. The play log showed BB switch hits and Derry-22 misses. The Derry-22 now shares the BB's 6 mm sweep radius for switch plates, with the pellet's narrower radius retained for ordinary collisions. The fixture verified pellet hits at the plate edge and misses outside the shared tolerance. Exact aim in the original play session is unknown.
+
+Paper, cardboard and unknown surfaces use the existing dirt thud. Known metal, cans, rolling stock and switch plates keep their impact sounds. The Rail-Rider's shake, handling and bump rattles play at 120% of their previous pitch. The release build succeeded, 85 physics and routing checks passed, and the separate playback fixture verified the pitch settings and loaded all six dirt takes. James's in-game check is pending. The staged build is at `build_out/validation-switch-audio/stage/RailRider`.
+
 ## Derry-22 material restoration
 
 The original port used the GLB from the DV Hunting 0.8.0 checkout. Claude's later material revision is in the separate `DVCAT-DVHunting-0.9.3.zip` transfer package under `Claudes Place/DV_Cat_Transfer`. Its asset SHA-256 is `01C364D9E9BF511B6A6DFB4EBD83AE49B9D596BBE2BE774B5B92559CF237931F`. The staged replacement is byte-identical to that export. All mesh and animation accessor buffers match the earlier asset, including geometry, UVs, vertex normals, animation samples and the rack and sight markers. The revised walnut colour and normal maps and the updated surface finishes live in the GLB.
