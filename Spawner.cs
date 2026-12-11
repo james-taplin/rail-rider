@@ -57,7 +57,8 @@ namespace RailRider
             var cam = PlayerManager.PlayerCamera;
             var parent = WorldMover.OriginShiftParent;
             if (!cam || !parent) return;
-            var prefab = Resources.Load<GameObject>(Derry22Factory.ResourcePath);
+            // Custom Item Mod intercepts the non-generic Resources.Load(string) overload.
+            var prefab = Resources.Load(Derry22Factory.ResourcePath) as GameObject;
             if (!prefab) { Main.Warn("spawn: Derry-22 prefab not registered"); return; }
 
             var forward = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;

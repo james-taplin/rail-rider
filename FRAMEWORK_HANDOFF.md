@@ -1,5 +1,17 @@
 # Rail-Rider 0.5.0 Derry-22 integration
 
+## Derry-22 material restoration
+
+The original port used the GLB from the DV Hunting 0.8.0 checkout. Claude's later material revision is in the separate `DVCAT-DVHunting-0.9.3.zip` transfer package under `Claudes Place/DV_Cat_Transfer`. Its asset SHA-256 is `01C364D9E9BF511B6A6DFB4EBD83AE49B9D596BBE2BE774B5B92559CF237931F`. The staged replacement is byte-identical to that export. All mesh and animation accessor buffers match the earlier asset, including geometry, UVs, vertex normals, animation samples and the rack and sight markers. The revised walnut colour and normal maps and the updated surface finishes live in the GLB.
+
+The Unity fixture passed 37 checks, including binding Claude's walnut colour and normal maps and loading the revised roughness. James authorised installation on 11 December 2026 and confirmed the model looks good in game. The updated `build_out/0.5.0/Rail-Rider-0.5.0-beta.zip` matches all 84 files in that installation. Its two updated files are Claude's model and the DLL with the Alt+F8 fix. See `build_out/validation-derry22-render/installation-receipt.json` and `release-verification.json` in the same directory.
+
+## Derry-22 debug spawn
+
+The 11 December game log records successful shop registration and a failed Alt+F8 prefab lookup. Custom Item Mod 0.2.0 intercepts the non-generic `Resources.Load(string)` overload. The Derry-22 debug spawn now uses that overload, as the working rack command does. The rifle keeps its existing prefab path and save identity.
+
+James authorised installing the fix. The install updated the DLL and homepage metadata, verified all 84 staged files, preserved settings and cleared the stale UMM cache. The game log now records a successful Derry-22 debug spawn. See `build_out/validation-derry22-spawn/installation-receipt.json`.
+
 ## Derry-22 rack fit
 
 The Derry-22 already used the game's `LongCylinder` snap type. Its original mount point put the stock through both hooks. The 0.5.0 revision adjusts the Derry-22's `RackDock` before Custom Item Mod finalization, including when DV Hunting 0.8.0 supplied the item. The existing rack model and snap point are unchanged.
@@ -16,7 +28,7 @@ James chose to retain the rounded can collider and accept that a distant BB nudg
 
 Rail-Rider registers Dad's Derry-22 Magnum through Custom Item Mod and uses the existing rifle controller, rack, projectile and contact callbacks. The BB rifle and its 0.4.1 band repair remain part of the package. The Derry-22 retains its original Custom Item Mod name and resource path, `dvhunting.derry22` profile key, shop price and profile settings.
 
-The shipped model, icon and seven sounds came from `B:/GitHub repo/DV HUNTING/parts/d52-sidelever` at DV Hunting commit `03eade2d5a5cf7c019825f4973e84c6e1a34507e`. The matching James Taplin MIT licence is included with Rail-Rider. Editable art remains in that source project.
+The original model, icon and seven sounds came from `B:/GitHub repo/DV HUNTING/parts/d52-sidelever` at DV Hunting commit `03eade2d5a5cf7c019825f4973e84c6e1a34507e`. The matching James Taplin MIT licence is included with Rail-Rider. Editable art remains in that source project.
 
 DV Hunting 0.8.0 registers the same item at normal Harmony priority. Rail-Rider runs its Derry-22 registration later and checks the CIM list before building its own. The registrar that supplied the item also supplies Alt+F8. This preserves the existing Hunting release and keeps Rail-Rider usable on its own.
 
