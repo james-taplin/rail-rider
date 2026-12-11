@@ -48,12 +48,12 @@ namespace RailRider
     public static class RifleAudio { public enum Kind { Can, Loco, Brick, Thud, Wood, Tink } }
     public static class Fx
     {
-        public static int impacts;
+        public static int impacts, shatters;
         public static RifleAudio.Kind lastKind;
         public static void Impact(Vector3 point, Vector3 normal, RifleAudio.Kind kind) { impacts++; lastKind = kind; }
+        public static void Glass(Vector3 point, Vector3 direction) { shatters++; }
     }
     public class CanTarget : MonoBehaviour { }
     public class RatGallery : MonoBehaviour { public static int shots; public bool TryShot(Vector3 point, Vector3 dir) { shots++; return true; } }
-    public class Breakable : MonoBehaviour { public static int shots; public void Break(Vector3 point, Vector3 dir) { shots++; } }
     public class ScatterTag : MonoBehaviour { public void Touch() { } }
 }

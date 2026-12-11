@@ -77,7 +77,7 @@ namespace RailRider
             Main.Verbose($"launch {Vector3.Angle(dir, sight):0.00} deg above sight line, elevation {Mathf.Asin(dir.y) * Mathf.Rad2Deg:0.00} deg");
 
             // Bore check: if the barrel is buried in geometry the shot dies at the surface.
-            var shot = new Shot { pos = M, start = M, rc = rc, drag = pr.DragK, mass = pr.ProjectileMass, boost = pr.PowerBoost,
+            var shot = new Shot { pos = M, start = M, rc = rc, profileId = pr.Id, drag = pr.DragK, mass = pr.ProjectileMass, boost = pr.PowerBoost,
                                   maxDv = pr.MaxDeltaV, maxMass = pr.MaxTargetMass, radius = pr.Radius };
             if (Cast(rc, C, M, shot.radius, out var boreHit))
             {
@@ -94,7 +94,7 @@ namespace RailRider
             Main.Verbose($"{pr.Id} shot away: muzzle {v:0} m/s, inherited {inherit.magnitude:0.0} m/s");
         }
 
-        class Shot { public Vector3 pos, vel, inherit, start; public float age, drag, mass, boost, maxDv, maxMass, radius; public RifleController rc; }
+        class Shot { public Vector3 pos, vel, inherit, start; public float age, drag, mass, boost, maxDv, maxMass, radius; public string profileId; public RifleController rc; }
         static readonly List<Shot> live = new List<Shot>();
         static GameObject host;
 
@@ -190,6 +190,8 @@ namespace RailRider
             Rigidbody rb = col.attachedRigidbody;
             var itemBase = col.GetComponentInParent<ItemBase>();
             string what = col.name;
+            Breakable bottle = null;
+            float boost = shot.boost, maxDv = shot.maxDv;
 
             if (itemBase != null)
             {
@@ -201,9 +203,22 @@ namespace RailRider
                     if (gallery.TryShot(hit.point, dir)) return; // a rat or the reset disc took the shot (it plays its own sound)
                     Main.Verbose("hit rat gallery housing"); Fx.Impact(hit.point, hit.normal, RifleAudio.Kind.Tink); return;
                 }
+                bottle = itemBase.GetComponent<Breakable>();
+                if (bottle != null)
+                {
+                    if (shot.profileId != RifleProfile.RailRiderId)
+                    {
+                        bottle.Break(hit.point, dir);
+                        return;
+                    }
+
+                    // The BB can tip a nearby bottle. Past the fade, leave even
+                    // kinematic bottles untouched and play only a glass plink.
+                    maxDv = Mathf.Min(maxDv, 1.2f * (1f - Mathf.InverseLerp(4f, 10f, range)));
+                    if (maxDv <= 0f) { Fx.Impact(hit.point, hit.normal, RifleAudio.Kind.Tink); return; }
+                    boost *= .20f;
+                }
                 var stag = itemBase.GetComponent<ScatterTag>(); if (stag != null) stag.Touch();
-                var brk = itemBase.GetComponent<Breakable>();
-                if (brk != null) { brk.Break(hit.point, dir); return; }
                 rb = itemBase.ItemRigidbody ?? rb;
                 if (rb != null && rb.isKinematic) { rb.isKinematic = false; rb.WakeUp(); }
             }
@@ -215,10 +230,25 @@ namespace RailRider
 
             if (rb == null || rb.mass > shot.maxMass) { Main.Verbose($"hit (static/heavy) {what} layer={LayerMask.LayerToName(col.gameObject.layer)} range={range:0.0}m t={age:0.000}s rb={(rb == null ? "none" : rb.mass.ToString("0.00") + "kg kin=" + rb.isKinematic)} item={(itemBase != null)} path={Path(col.transform)}"); Fx.Impact(hit.point, hit.normal, ImpactSound(col)); return; }
             Fx.Impact(hit.point, hit.normal, ImpactSound(col));
-            // Real projectile momentum (mass * speed at impact, speed already reduced by drag) times the game boost,
-            // capped so a very light prop is not launched. Heavier props get the same J, so move less.
+            if (col.GetComponentInParent<CanTarget>() != null)
+            {
+                if (shot.profileId == RifleProfile.RailRiderId)
+                {
+                    boost *= .13f;
+                    maxDv = Mathf.Min(maxDv, Mathf.Lerp(1.5f, .25f, Mathf.InverseLerp(4f, 25f, range)));
+                }
+                else if (shot.profileId == RifleProfile.Derry22Id)
+                {
+                    // Full incoming momentum nearby. The range fade represents
+                    // reduced transfer to the can and leaves the flight model alone.
+                    boost = Mathf.Lerp(1f, .35f, Mathf.InverseLerp(8f, 45f, range));
+                }
+            }
+            // The launch settings determine incoming momentum. Cap the velocity
+            // added by this hit, independently of the prop's existing motion.
             float speed = travel.magnitude;
-            float j = Mathf.Min(shot.mass * speed * shot.boost, rb.mass * shot.maxDv);
+            float j = Mathf.Min(shot.mass * speed * boost, rb.mass * maxDv);
+            if (bottle != null && j > 0f) bottle.ProtectDuringBBKnock(rb);
             rb.AddForceAtPosition(dir * j, hit.point, ForceMode.Impulse);
             Main.Verbose($"hit {what} mass={rb.mass:0.00}kg range={range:0.0}m t={age:0.000}s bb={speed:0}m/s J={j:0.000}Ns dv~{j / rb.mass:0.00}m/s");
         }

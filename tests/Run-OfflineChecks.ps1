@@ -1,14 +1,15 @@
 param(
     [string]$Unity = 'B:\Games\Unity 2019.4.40f1\Editor\Unity.exe',
     [string]$DVRoot = 'B:\SteamLibrary\steamapps\common\Derail Valley',
-    [switch]$Baseline
+    [switch]$Baseline,
+    [string]$EvidenceRoot
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $PSScriptRoot 'UnityProject'
-$evidence = Join-Path $root 'build_out\validation-0.4.0'
+$evidence = if ($EvidenceRoot) { $EvidenceRoot } else { Join-Path $root 'build_out\validation-0.4.0' }
 New-Item -ItemType Directory -Force "$project/Assets/Plugins", "$project/Packages", "$project/ProjectSettings", $evidence | Out-Null
-$production = @('Ballistics.cs','ContactCallbacks.cs','RifleProfile.cs','SwitchSigns.cs')
+$production = @('Ballistics.cs','Breakable.cs','ContactCallbacks.cs','RifleProfile.cs','SwitchSigns.cs')
 foreach ($name in $production) { Copy-Item -LiteralPath "$root/$name" -Destination "$project/Assets/$name" -Force }
 if ($Baseline) {
     $original = & git -C $root show '0ad22ce:Ballistics.cs'

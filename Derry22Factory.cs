@@ -14,7 +14,7 @@ namespace RailRider
     {
         public const string ItemName = "Dad's Derry-22 Magnum";
         public const string ResourcePath = "custom_item_mod/" + ItemName + "/prefab";
-        const string ProfileId = "dvhunting.derry22";
+        const string ProfileId = RifleProfile.Derry22Id;
         static CustomItem item;
         public static bool OwnsRegistration { get; private set; }
 
@@ -28,6 +28,10 @@ namespace RailRider
             if (existing != null)
             {
                 OwnsRegistration = ReferenceEquals(existing, item);
+                // Older DV Hunting packages already registered the same item.
+                // Adjust its rifle-side anchor before CIM finalizes either prefab.
+                if (existing.ItemPrefab.TryGetComponent<RifleRefs>(out var refs) && refs.rackDock)
+                    FitRackDock(refs.rackDock);
                 return;
             }
 
@@ -39,6 +43,13 @@ namespace RailRider
                 Main.Log("Registered " + ItemName + " in stores");
             }
             catch (Exception ex) { Main.Mod.Logger.LogException("Derry-22 item injection failed", ex); }
+        }
+
+        static void FitRackDock(Transform dock)
+        {
+            // Seat the Derry-22 fore-end and buttstock on the existing two hooks.
+            dock.localPosition = new Vector3(0f, -.0211f, .1200f);
+            dock.localRotation = Quaternion.Euler(.076f, 0f, 0f);
         }
 
         static CustomItem Build()
@@ -67,6 +78,7 @@ namespace RailRider
                 if (!Placeholders.TryIconFile(Path.Combine("icons", "icon_sidelever52.png"), out var icon, out var dropped))
                     throw new InvalidOperationException("Derry-22 icon could not be loaded");
 
+                FitRackDock(refs.rackDock);
                 refs.rackDock.gameObject.AddComponent<SnapPointAnchor>().ForceSetType(SnapPointTypes.LongCylinder);
                 rifle.AddComponent<RifleHoldAnchor>();
                 rifle.AddComponent<RifleController>();

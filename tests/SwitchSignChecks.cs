@@ -45,7 +45,7 @@ public static class SwitchSignChecks
         world = new GameObject("fixture");
         rifle = Child("rifle", world.transform).AddComponent<RifleController>();
         var shotHost = Child("RailRider_BBs", world.transform); host.SetValue(null, shotHost);
-        Main.S = new Main.Settings(); offers = discharges = events = Fx.impacts = RatGallery.shots = Breakable.shots = 0;
+        Main.S = new Main.Settings(); offers = discharges = events = Fx.impacts = Fx.shatters = RatGallery.shots = 0;
         mesh = new Mesh { name = "switch_sign", bounds = new Bounds(new Vector3(-.2208331f, 2.0578463f, -.154451f), new Vector3(.6350911f, 4.0488172f, .7539503f)) };
         mesh.UploadMeshData(true);
     }
@@ -104,7 +104,10 @@ public static class SwitchSignChecks
         Setup(); var item = Solid(Vector3.zero).AddComponent<DV.CabControls.ItemBase>(); item.gameObject.AddComponent<RatGallery>();
         Shoot(Vector3.zero, Vector3.forward); Check(RatGallery.shots == 1 && Fx.impacts == 0, "existing gallery route still handles a shot"); Cleanup();
         Setup(); item = Solid(Vector3.zero).AddComponent<DV.CabControls.ItemBase>(); item.gameObject.AddComponent<Breakable>();
-        Shoot(Vector3.zero, Vector3.forward); Check(Breakable.shots == 1 && Fx.impacts == 0, "existing bottle route still handles a shot"); Cleanup();
+        Shoot(Vector3.zero, Vector3.forward);
+        bool historical = SessionState.GetBool("RailRider.BaselineOnly", false);
+        Check(historical ? Fx.shatters == 1 && Fx.impacts == 0 : Fx.shatters == 0 && Fx.impacts == 1,
+              historical ? "historical BB shatters bottle" : "BB does not shatter bottle"); Cleanup();
         Setup(); Solid(Vector3.zero, "wood_crate"); Shoot(Vector3.zero, Vector3.forward);
         Check(Fx.impacts == 1 && Fx.lastKind == RifleAudio.Kind.Wood, "ordinary solid impact and surface sound preserved without callbacks"); Cleanup();
         Setup(); var prop = Solid(Vector3.zero); var rb = prop.AddComponent<Rigidbody>(); rb.mass = 1f; rb.useGravity = false;
@@ -187,15 +190,15 @@ public static class SwitchSignChecks
     }
     static void CrowdedAndProfiles()
     {
-        RifleProfile.Register(new RifleProfile { Id = "test.derry22", MuzzleSpeed = 281, ProjectileMass = .00103f, DragK = .00425f, PowerBoost = 8, MaxDeltaV = 5, MaxTargetMass = 12, ZeroRange = 25, Radius = .004f, RecoilTime = .3f }, null);
+        RifleProfile.Register(new RifleProfile { Id = RifleProfile.Derry22Id, MuzzleSpeed = 281, ProjectileMass = .00103f, DragK = .00425f, PowerBoost = 8, MaxDeltaV = 5, MaxTargetMass = 12, ZeroRange = 25, Radius = .004f, RecoilTime = .3f }, null);
         Setup(); Transform sign; var visual = Sign(false, 0, out sign); SwitchSigns.Attach(visual);
         var point = new Vector3(-.2476f, 3.57f, .04755f);
         for (int i = 0; i < 35; i++) { var go = Solid(point - Vector3.forward * (.2f + i * .025f), "unrelated", 2); go.GetComponent<BoxCollider>().isTrigger = true; }
-        Shoot(point, Vector3.forward, 1.5f, profile: "test.derry22");
+        Shoot(point, Vector3.forward, 1.5f, profile: RifleProfile.Derry22Id);
         Check(visual.changes == 1 && Fx.impacts == 1, "external rifle profile reaches marked target through saturated unrelated layer-2 results"); Cleanup();
         Setup(); visual = Sign(false, 0, out sign); SwitchSigns.Attach(visual);
         for (int i = 0; i < 35; i++) Solid(point - Vector3.forward * (.2f + i * .025f));
-        Shoot(point, Vector3.forward, 1.5f, profile: "test.derry22");
+        Shoot(point, Vector3.forward, 1.5f, profile: RifleProfile.Derry22Id);
         Check(visual.changes == 0 && Fx.impacts == 1, "saturated solid query still prevents shooting through nearer scenery"); Cleanup();
 
         Setup(); visual = Sign(false, 0, out sign);
@@ -204,6 +207,115 @@ public static class SwitchSignChecks
         Shoot(point, Vector3.forward);
         Check(visual.changes == 1, "real Harmony Start postfix attaches a late-created native-style switch"); Cleanup();
     }
+    static Rigidbody Target(string name, float height, float radius, float mass)
+    {
+        var go = Child(name, world.transform);
+        var capsule = go.AddComponent<CapsuleCollider>();
+        capsule.height = height; capsule.radius = radius; capsule.center = Vector3.up * height / 2f;
+        var body = go.AddComponent<Rigidbody>();
+        body.isKinematic = true; body.mass = mass;
+        go.AddComponent<DV.CabControls.ItemBase>().ItemRigidbody = body;
+        return body;
+    }
+    static void PlinkingShot(float height, float distance, float holdover, string profile)
+    {
+        Shoot(Vector3.up * (height + holdover), Vector3.forward, distance, profile: profile);
+        tick.Invoke(null, new object[] { .6f });
+        Physics.Simulate(.02f);
+    }
+    static void Floor()
+    {
+        var floor = Solid(new Vector3(0, -.05f, 1f), "Plinking ground");
+        floor.GetComponent<BoxCollider>().size = new Vector3(4f, .1f, 8f);
+    }
+    static float TiltAfterHalfSecond(Rigidbody body)
+    {
+        float tilt = 0f;
+        for (int step = 0; step < 25; step++)
+        {
+            Physics.Simulate(.02f);
+            tilt = Mathf.Max(tilt, Vector3.Angle(body.transform.up, Vector3.up));
+        }
+        return tilt;
+    }
+    static void DropOntoFloor(Rigidbody body)
+    {
+        body.position = Vector3.up * .6f;
+        body.rotation = Quaternion.identity;
+        body.velocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+        Physics.SyncTransforms();
+        Physics.Simulate(.02f);
+        body.velocity = Vector3.down * 6f;
+        for (int step = 0; step < 8; step++) Physics.Simulate(.02f);
+    }
+    static void Plinking()
+    {
+        const string bb = RifleProfile.RailRiderId, derry = RifleProfile.Derry22Id;
+        foreach (float mass in new[] { .10f, .12f, .14f, .16f })
+        {
+            Setup(); var can = Target("Can", .12f, .033f, mass); can.gameObject.AddComponent<CanTarget>();
+            PlinkingShot(.06f, 4f, -.03f, bb);
+            Check(Fx.lastKind == RifleAudio.Kind.Can && Mathf.Abs(can.velocity.z - 1.5f) < .1f,
+                  "BB close can receives a bounded knock, mass=" + mass); Cleanup();
+
+            Setup(); can = Target("Can", .12f, .033f, mass); can.gameObject.AddComponent<CanTarget>();
+            PlinkingShot(.06f, 27.432f, .312f, bb);
+            Check(Fx.impacts == 1 && Mathf.Abs(can.velocity.z - .25f) < .02f,
+                  "BB distant can receives a small displacement impulse, mass=" + mass); Cleanup();
+
+            Setup(); can = Target("Can", .12f, .033f, mass); can.gameObject.AddComponent<CanTarget>();
+            PlinkingShot(.06f, 4f, -.005f, derry);
+            float nearImpulse = can.velocity.z * mass;
+            Check(Fx.impacts == 1 && nearImpulse > .27f && nearImpulse < .30f,
+                  "Derry-22 close can receives its incoming momentum, mass=" + mass); Cleanup();
+
+            Setup(); can = Target("Can", .12f, .033f, mass); can.gameObject.AddComponent<CanTarget>();
+            PlinkingShot(.06f, 45f, .068f, derry);
+            float farImpulse = can.velocity.z * mass;
+            Check(Fx.impacts == 1 && farImpulse > .07f && farImpulse < .10f,
+                  "Derry-22 distant can receives a reduced impulse, mass=" + mass); Cleanup();
+        }
+
+        Setup(); Floor();
+        var closeCan = Target("Can", .12f, .033f, .12f); closeCan.gameObject.AddComponent<CanTarget>();
+        PlinkingShot(.09f, 4f, -.03f, bb);
+        float closeTilt = TiltAfterHalfSecond(closeCan);
+        Check(closeTilt > 55f, "BB upper hit can topple close can, tilt=" + closeTilt.ToString("0")); Cleanup();
+
+        Setup(); Floor();
+        var farCan = Target("Can", .12f, .033f, .12f); farCan.gameObject.AddComponent<CanTarget>();
+        PlinkingShot(.06f, 27.432f, .312f, bb);
+        float farTilt = TiltAfterHalfSecond(farCan);
+        Check(farCan.position.z > .01f && farCan.position.z < .12f,
+              $"BB distant centre hit gives a short grounded nudge (travel={farCan.position.z:0.000}m, tilt={farTilt:0})"); Cleanup();
+
+        Setup(); Floor(); var bottle = Target("Bottle", .26f, .031f, .35f); bottle.gameObject.AddComponent<Breakable>();
+        PlinkingShot(.17f, 4f, -.03f, bb);
+        float bottleTilt = TiltAfterHalfSecond(bottle);
+        Check(Fx.shatters == 0 && bottleTilt > 55f,
+              "BB close bottle topples without shattering, tilt=" + bottleTilt.ToString("0"));
+        var breakable = bottle.GetComponent<Breakable>();
+        typeof(Breakable).GetField("born", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(breakable, Time.time - 4f);
+        DropOntoFloor(bottle);
+        Check(Fx.shatters == 0, "BB knock protects a bottle during a hard follow-on collision");
+        bottle.Sleep();
+        typeof(Breakable).GetMethod("FixedUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(breakable, null);
+        DropOntoFloor(bottle);
+        Check(Fx.shatters == 1, "an ordinary later drop shatters a settled bottle again"); Cleanup();
+
+        Setup(); bottle = Target("Bottle", .26f, .031f, .35f); bottle.gameObject.AddComponent<Breakable>();
+        PlinkingShot(.17f, 14f, 0f, bb);
+        Check(Fx.shatters == 0 && Fx.impacts == 1 && Fx.lastKind == RifleAudio.Kind.Tink && bottle.isKinematic
+              && bottle.velocity == Vector3.zero, "BB distant bottle plinks without waking or shattering"); Cleanup();
+
+        foreach (float range in new[] { 4f, 45f })
+        {
+            Setup(); bottle = Target("Bottle", .26f, .031f, .35f); bottle.gameObject.AddComponent<Breakable>();
+            PlinkingShot(.17f, range, range < 10f ? -.005f : .068f, derry);
+            Check(Fx.shatters == 1, "Derry-22 shatters bottle at " + range + "m"); Cleanup();
+        }
+    }
     static void Run()
     {
         Physics.autoSimulation = false;
@@ -211,7 +323,7 @@ public static class SwitchSignChecks
         {
             Check(Application.isPlaying && Application.unityVersion == "2019.4.40f1", "isolated Unity 2019.4.40f1 Play Mode physics fixture");
             Baseline();
-            if (!SessionState.GetBool("RailRider.BaselineOnly", false)) { Layouts(); EdgeCases(); CrowdedAndProfiles(); }
+            if (!SessionState.GetBool("RailRider.BaselineOnly", false)) { Layouts(); EdgeCases(); CrowdedAndProfiles(); Plinking(); }
         }
         catch (Exception ex) { failures++; report.AppendLine("EXCEPTION " + ex); }
         finally { if (world) Cleanup(); }

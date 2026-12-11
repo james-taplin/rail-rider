@@ -1,5 +1,19 @@
 # Rail-Rider 0.5.0 Derry-22 integration
 
+## Derry-22 rack fit
+
+The Derry-22 already used the game's `LongCylinder` snap type. Its original mount point put the stock through both hooks. The 0.5.0 revision adjusts the Derry-22's `RackDock` before Custom Item Mod finalization, including when DV Hunting 0.8.0 supplied the item. The existing rack model and snap point are unchanged.
+
+Blender found no mesh intersections in the corrected pose and measured about 1 mm of clearance at each hook. The registration fixture passed 35 checks, including both paths to the adjusted anchor. The updated ZIP is at `build_out/0.5.0/Rail-Rider-0.5.0-beta.zip`. James authorised installation on 11 December 2026. The install replaced the DLL, verified all 84 release files, preserved settings and removed one stale UMM cache. See `build_out/validation-derry22-rack/installation-receipt.json`. James's in-game snap, grab and save/reload checks are pending.
+
+## Plinking impact tuning
+
+The staged tuning changes only the impact response for cans and bottles. Both flight profiles retain their existing mass, speed, drag and zero. Rail-Rider BB bottle movement fades from 4 to 10 m, and a BB cannot shatter a bottle directly or during the resulting knockdown. Derry-22 hits still shatter bottles, and can hits use full incoming momentum through 8 m, fading to 35% transfer at 45 m.
+
+James chose to retain the rounded can collider and accept that a distant BB nudge can tip the can. The grounded Unity fixture measured 2 cm of displacement and observed a tip in its representative case. The 9 historical baseline checks and 80 current checks passed. James authorised installing the tuned 0.5.0 stage on 6 December 2026. The install verified all 84 payload files, preserved `Settings.xml` and removed one stale UMM cache. The existing 0.4.0 ZIP contains the previous installed DLL. See `build_out/validation-plinking/installation-receipt.json`. Gameplay validation is pending James's check.
+
+## Derry-22 port
+
 Rail-Rider registers Dad's Derry-22 Magnum through Custom Item Mod and uses the existing rifle controller, rack, projectile and contact callbacks. The BB rifle and its 0.4.1 band repair remain part of the package. The Derry-22 retains its original Custom Item Mod name and resource path, `dvhunting.derry22` profile key, shop price and profile settings.
 
 The shipped model, icon and seven sounds came from `B:/GitHub repo/DV HUNTING/parts/d52-sidelever` at DV Hunting commit `03eade2d5a5cf7c019825f4973e84c6e1a34507e`. The matching James Taplin MIT licence is included with Rail-Rider. Editable art remains in that source project.

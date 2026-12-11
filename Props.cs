@@ -120,30 +120,4 @@ namespace RailRider
         }
     }
 
-    /// <summary>Glass bottle: shatters on a BB hit or a hard knock (not while held, not just after spawning).</summary>
-    public class Breakable : MonoBehaviour
-    {
-        public float breakSpeed = 4.5f;
-        float born; bool broken;
-
-        void Start() { born = Time.time; }
-
-        void OnCollisionEnter(Collision c)
-        {
-            if (broken || Time.time - born < 3f) return;
-            if (c.relativeVelocity.magnitude < breakSpeed) return;
-            var item = GetComponent<DV.CabControls.ItemBase>();
-            if (item != null && item.IsGrabbed()) return;
-            Break(c.contactCount > 0 ? c.GetContact(0).point : transform.position, c.relativeVelocity.normalized);
-        }
-
-        public void Break(Vector3 point, Vector3 dir)
-        {
-            if (broken) return;
-            broken = true;
-            Fx.Glass(point, dir);
-            Destroy(gameObject);
-            Main.Verbose("bottle shattered");
-        }
-    }
 }

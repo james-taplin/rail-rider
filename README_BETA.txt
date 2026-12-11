@@ -34,7 +34,9 @@ Mount the rack like any other gadget. Lower the rifle and click the rack to hang
 it up; grab it to take it back.
 
 Shoot a rat on the gallery to knock it down. Shoot the round disc to reset it.
-Cans topple and bottles shatter. Litter can be thrown into dumpsters.
+A BB can knock over a nearby can or bottle. At longer ranges it nudges cans
+and plinks off bottles. The Derry-22 shatters bottles and hits cans harder up
+close. Litter can be thrown into dumpsters.
 
 The mod settings let you adjust the gallery speed, turn litter on or off, and
 clear loose Rail-Rider items.

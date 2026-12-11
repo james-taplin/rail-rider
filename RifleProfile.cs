@@ -7,6 +7,7 @@ namespace RailRider
     public sealed class RifleProfile
     {
         public const string RailRiderId = "railrider";
+        internal const string Derry22Id = "dvhunting.derry22";
         public string Id, SoundPrefix = "", AudioDirectory;
         public float MuzzleSpeed, ProjectileMass, DragK, PowerBoost, MaxDeltaV, MaxTargetMass, ZeroRange, Radius;
         public float EyeRelief, RecoilBack, RecoilFlip, RecoilTwist, RecoilTime, AudioRange;

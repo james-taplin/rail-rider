@@ -6,6 +6,7 @@
   "ManagerVersion": "0.27.3",
   "AssemblyName": "RailRider.dll",
   "EntryMethod": "RailRider.Main.Load",
+  "HomePage": "https://www.nexusmods.com/derailvalley/mods/1806",
   "Requirements": ["custom_item_mod"],
   "LoadAfter": ["custom_item_mod"]
 }
