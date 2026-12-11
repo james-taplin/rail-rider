@@ -4,7 +4,9 @@
 
 Both rifles already routed switch plate contacts through the native switch operation. The play log showed BB switch hits and Derry-22 misses. The Derry-22 now shares the BB's 6 mm sweep radius for switch plates, with the pellet's narrower radius retained for ordinary collisions. The fixture verified pellet hits at the plate edge and misses outside the shared tolerance. Exact aim in the original play session is unknown.
 
-Paper, cardboard and unknown surfaces use the existing dirt thud. Known metal, cans, rolling stock and switch plates keep their impact sounds. The Rail-Rider's shake, handling and bump rattles play at 120% of their previous pitch. The release build succeeded, 85 physics and routing checks passed, and the separate playback fixture verified the pitch settings and loaded all six dirt takes. James's in-game check is pending. The staged build is at `build_out/validation-switch-audio/stage/RailRider`.
+Paper, cardboard and unknown surfaces use the existing dirt thud. Known metal, cans, rolling stock and switch plates keep their impact sounds. The Rail-Rider's shake, handling and bump rattles play at 120% of their previous pitch. The release build succeeded, 85 physics and routing checks passed, and the separate playback fixture verified the pitch settings and loaded all six dirt takes.
+
+James authorised installation and the GitHub release. The install updated the DLL, cleared the stale UMM cache and preserved settings. All 84 files in the installed payload match `build_out/0.5.0/Rail-Rider-0.5.0.zip`. See the installation and ZIP verification receipts in `build_out/validation-switch-audio`. James's in-game switch and sound checks are pending.
 
 ## Derry-22 material restoration
 
