@@ -7,6 +7,7 @@ Rail-Rider adds a Red Ryder-style lever-action BB rifle to Derail Valley, along 
 [size=4][b]What you get[/b][/size]
 [list]
 [*][b]The Rail-Rider rifle[/b]: buy it in the shops. Pick it up, raise it to the iron sights, and cock the lever for every shot. Infinite ammo, no hip fire.
+[*][b]Dad’s Derry-22 Magnum[/b] is a side-lever air rifle sold for $3,000. Its pellets can smash bottles. BBs can knock bottles over at close range. Both rifles can throw switches by hitting the upper sign plates.
 [*][b]A real BB[/b]: a 4.5 mm steel BB with proper drag and gravity, zeroed for 15 m. It takes time to arrive, so you'll learn to lead and to allow for drop at longer range.
 [*][b]Things move when you hit them[/b]: light props such as mugs, mice, clipboards and cans get a proper shove. Locomotives, heavy items and scenery only stop the shot.
 [*][b]Rifle rack[/b]: a pine rack with two steel hooks you can place on cab surfaces. Hang your rifle on it and take it down again. Racked rifles are saved with your game.
@@ -23,7 +24,7 @@ All keys can be changed in the mod's panel (Ctrl+F10).
 [*][b]U[/b]: cock the lever (one stroke per shot; from the sights it lowers, cocks, and raises again)
 [*][b]Left click[/b] while raised and cocked: fire. Uncocked gives a dry click.
 [*][b]Rack[/b]: place it like any other cab gadget. With the rifle held and lowered, click the rack to hang it; grab the rifle to take it off.
-[*][b]F8[/b]: debug spawn of a rifle and a target line-up. [b]Shift+F8[/b]: a rack. [b]Ctrl+F8[/b]: a rat gallery. [b]F7[/b]: one of every can and a bottle. These can be switched off in the panel.
+[*][b]F8[/b]: debug spawn of a rifle and a target line-up. [b]Alt+F8[/b] spawns the Derry-22. [b]Shift+F8[/b]: a rack. [b]Ctrl+F8[/b]: a rat gallery. [b]F7[/b]: one of every can and a bottle. These can be switched off in the panel.
 [/list]
 
 [size=4][b]Installation[/b][/size]
@@ -36,7 +37,7 @@ All keys can be changed in the mod's panel (Ctrl+F10).
 [list=1]
 [*]Install Unity Mod Manager and Custom Item Mod if you don't have them.
 [*]Drag the Rail-Rider zip into Unity Mod Manager, or unzip the [i]RailRider[/i] folder into [i]<Derail Valley>\Mods[/i].
-[*]Start the game. The rifle, rack and rat gallery appear in the normal shops. The cans and bottle are litter near stations and are not sold.
+[*]Start the game. Both rifles, the rack and the rat gallery appear in the normal shops. The cans and bottle are litter near stations and are not sold.
 [/list]
 Updating: replace the RailRider folder with the new one (Unity Mod Manager does this for you). Your Settings.xml in that folder keeps your key bindings if you leave it in place.
 
@@ -63,6 +64,10 @@ Rail-Rider is an original design inspired by lever-action BB guns. It is not aff
 The source code is on GitHub: https://github.com/james-taplin/rail-rider
 
 [size=4][b]Changelog[/b][/size]
+[b]0.5.1[/b]
+Both rifles lie flat across the shop shelf. The rack and rat gallery face the aisle. All four previews sit behind the shelf lip. Purchased items and saved items are unchanged.
+[b]0.5.0[/b]
+Added the Derry-22, rack support and different can and bottle reactions for BBs and pellets.
 [b]0.3.1[/b]
 [list]
 [*]rat gallery animations are faster: the rats drop, the reset disc swings and the rats pop back up about 1.8x quicker, adjustable in the mod panel

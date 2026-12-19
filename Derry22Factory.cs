@@ -32,6 +32,7 @@ namespace RailRider
                 // Adjust its rifle-side anchor before CIM finalizes either prefab.
                 if (existing.ItemPrefab.TryGetComponent<RifleRefs>(out var refs) && refs.rackDock)
                     FitRackDock(refs.rackDock);
+                ShelfDisplay.Place(existing, ShelfDisplay.Rifle);
                 return;
             }
 
@@ -90,7 +91,7 @@ namespace RailRider
                     Name = ItemName,
                     Description = "Side-lever air rifle. Cock with U, raise/lower with Y, left-click to fire. The automatic safety releases when shouldered.",
                     Amount = 3, Price = 3000,
-                    ShelfBounds = new Vector3(.40f, .3f, .2f),
+                    ShelfBounds = new Vector3(.44f, .20f, .2f),
                     ShelfScale = new Vector3(.35f, .35f, .35f)
                 };
                 var tuning = new RifleProfile
@@ -106,6 +107,7 @@ namespace RailRider
                 RifleProfile.Register(tuning, clips);
                 profile = tuning;
                 var customItem = new CustomItem(info, rifle, icon, dropped);
+                ShelfDisplay.Place(customItem, ShelfDisplay.Rifle);
                 var spec = customItem.ItemPrefab.GetComponent<Item>();
                 spec.itemUseApproach = ItemUseApproach.OneShot;
                 spec.allowedSnapPointTypes = SnapPointTypes.LongCylinder;

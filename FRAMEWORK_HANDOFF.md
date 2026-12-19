@@ -1,3 +1,11 @@
+# Rail-Rider 0.5.1 shop previews
+
+CIM 0.2.0 AddShelfSample clones the supplied object with its gameplay pivot and a default 180 degree yaw. ShelfBounds.x/y reserve width and depth only. DV ShelfPlacer centres the slot at the front edge. Native flashlight and shovel samples in sharedassets5 sit above Y=0 and behind Z=0.
+
+For other mods, orient only the sample under ShopData.shelfItem before the scanner is added. Measure the scaled, rotated meshes in shelf space. Centre X, put min Y at zero and max Z slightly negative. Leave the shelf root, scanner and gameplay prefab alone.
+
+Offline Unity 2019.4.40f1 measured all four production GLBs using the production placement helper and a simulated CIM shelf hierarchy. X centres and minimum Y were zero, front edges were 25 mm behind the lip and all four fit their slots. James owns the in-game shop and purchase check. The update feed is repositories.json at the root of main, linked by Info.json and included in the package.
+
 # Rail-Rider 0.5.0 Derry-22 integration
 
 ## Pellet switch hits and impact audio

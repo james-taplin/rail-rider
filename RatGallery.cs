@@ -173,12 +173,13 @@ namespace RailRider
                 Name = ItemName,
                 Description = "Four steel rats and a reset disc in a steel housing. Shoot a rat and it drops; shoot the disc and they all stand back up.",
                 Amount = 5, Price = 900,
-                ShelfBounds = new Vector3(0.6f, 0.3f, 0.3f),
+                ShelfBounds = new Vector3(0.31f, 0.17f, 0.3f),
                 ShelfScale = new Vector3(0.5f, 0.5f, 0.5f),
             };
             Sprite iStd, iDrop;
             if (!Placeholders.TryIconFile("icons/icon_rat_gallery.png", out iStd, out iDrop)) { iStd = Placeholders.Icon(new Color(0.55f, 0.57f, 0.6f)); iDrop = Placeholders.Icon(new Color(0.3f, 0.3f, 0.3f)); }
             var ci = new CustomItem(info, root, iStd, iDrop);
+            ShelfDisplay.Place(ci, Quaternion.identity);
             var spec = ci.ItemPrefab.GetComponent<DV.CabControls.Spec.Item>();
             spec.itemUseApproach = DV.CabControls.Spec.ItemUseApproach.None;
             spec.rigidbodyMass = 6f; // heavier than maxTargetMass: a shot never shoves the housing

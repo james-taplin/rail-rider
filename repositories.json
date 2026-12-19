@@ -1,0 +1,14 @@
+{
+  "Releases": [
+    {
+      "Id": "RailRider",
+      "Version": "0.5.1",
+      "DownloadUrl": "https://github.com/james-taplin/rail-rider/releases/download/v0.5.1/Rail-Rider-0.5.1.zip"
+    },
+    {
+      "Id": "RailRider",
+      "Version": "0.5.0",
+      "DownloadUrl": "https://github.com/james-taplin/rail-rider/releases/download/v0.5.0/Rail-Rider-0.5.0.zip"
+    }
+  ]
+}

@@ -1,8 +1,11 @@
-Rail-Rider - 0.5.0 BETA
+Rail-Rider - 0.5.1
 
 A lever-action BB rifle, a side-lever air rifle, a cab rack and a resettable
 rat gallery for Derail Valley.
 Buy them in the shops, or plink at the cans and bottles scattered near stations.
+
+NEW IN 0.5.1
+Both rifles lie flat across the shop shelf. The rack and rat gallery face the aisle. All four previews sit behind the shelf lip. Purchased items and saved items are unchanged.
 
 NEW IN 0.5.0
 Dad's Derry-22 Magnum is available in shops for $3,000. It uses the same

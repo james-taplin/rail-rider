@@ -1,4 +1,4 @@
-# Rail-Rider (Derail Valley plinking rifles + cab rack) 0.5.0 beta
+# Rail-Rider (Derail Valley plinking rifles + cab rack) 0.5.1
 
 A lever-action BB rifle, Dad's Derry-22 Magnum side-lever air rifle, a cab rack, a resettable rat gallery and scatter targets.
 Requires Unity Mod Manager and Custom Item Mod 0.2.0 (`custom_item_mod`).
@@ -7,7 +7,13 @@ Requires Unity Mod Manager and Custom Item Mod 0.2.0 (`custom_item_mod`).
 
 With Derail Valley closed, install the ZIP from [GitHub Releases](https://github.com/james-taplin/rail-rider/releases) through Unity Mod Manager, or extract its `RailRider` folder into the game's `Mods` folder.
 
-## What's new in 0.5.0
+## What's new in 0.5.1
+
+Both rifles lie flat across the shop shelf. The rack and rat gallery face the aisle. All four previews sit behind the shelf lip. Purchased items and saved items are unchanged.
+
+[Update feed](repositories.json) for Unity Mod Manager and DVMM.
+
+## Added in 0.5.0
 
 - Dad's Derry-22 Magnum is available in shops for $3,000. It uses Claude's revised model materials and fits the existing cab rack. Lower the rifle and click the rack to mount it.
 - Either rifle can change the points by hitting an upper plate on a stock switch sign. Both use the same plate hit tolerance and respect the game's switching permissions and the UMM setting.
@@ -16,7 +22,7 @@ With Derail Valley closed, install the ZIP from [GitHub Releases](https://github
 
 ## Build and package
 `powershell -File build.ps1` builds Release and assembles `build_out\RailRider\` (DLL, Info.json, `Models`, `Audio`). It never installs.
-For a separate versioned stage use `-OutputRoot build_out\0.5.0`. After a successful unchanged Release build, `-PackageOnly` packages that DLL without rebuilding. It requires an up-to-date assembly at the package version. If the offline Unity fixture is present and MSBuild resolves its `Assembly-CSharp.dll`, set `$env:AssemblySearchPath_UseCandidateAssemblyFiles = 'false'` before building.
+For a separate versioned stage use `-OutputRoot build_out\0.5.1`. After a successful unchanged Release build, `-PackageOnly` packages that DLL without rebuilding. It requires an up-to-date assembly at the package version. If the offline Unity fixture is present and MSBuild resolves its `Assembly-CSharp.dll`, set `$env:AssemblySearchPath_UseCandidateAssemblyFiles = 'false'` before building.
 For a manual build install, copy the staged `RailRider` folder to the game's `Mods` directory with the game closed and remove any stale `RailRider.dll.*.cache` in the mod folder.
 The compiled DLL references the game's assemblies via `DVRoot` (default `B:\SteamLibrary\steamapps\common\Derail Valley`); pass `-DVRoot` to `build.ps1` to change it.
 

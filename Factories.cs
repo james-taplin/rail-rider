@@ -184,13 +184,14 @@ namespace RailRider
                 Name = ItemName,
                 Description = "Lever-action BB rifle for plinking cans and bottles. Sights only; the lever must be cocked for every shot.",
                 Amount = 5, Price = 1500,
-                ShelfBounds = new Vector3(0.35f, 0.3f, 0.2f),
+                ShelfBounds = new Vector3(0.44f, 0.20f, 0.2f),
                 ShelfScale = new Vector3(0.4f, 0.4f, 0.4f),
             };
             Sprite iconStd, iconDrop;
             if (!Placeholders.TryIcons(out iconStd, out iconDrop)) { iconStd = Placeholders.Icon(new Color(0.45f, 0.28f, 0.14f)); iconDrop = Placeholders.Icon(new Color(0.3f, 0.3f, 0.3f)); }
             var ci = new CustomItem(info, root, iconStd, iconDrop);
 
+            ShelfDisplay.Place(ci, ShelfDisplay.Rifle);
             var spec = ci.ItemPrefab.GetComponent<Item>();
             spec.itemUseApproach = ItemUseApproach.OneShot;          // click = one Use, not a held press
             spec.allowedSnapPointTypes = SnapPointTypes.LongCylinder; // lets the native snap system rack it
@@ -242,12 +243,14 @@ namespace RailRider
                 Name = ItemName,
                 Description = "Two-hook rack that holds one Rail-Rider in a locomotive cab. Remove the rifle before removing the rack.",
                 Amount = 5, Price = 600,
-                ShelfBounds = new Vector3(0.35f, 0.3f, 0.2f),
+                ShelfBounds = new Vector3(0.40f, 0.15f, 0.2f),
                 ShelfScale = new Vector3(0.5f, 0.5f, 0.5f),
             };
             Sprite iStd, iDrop;
             if (!Placeholders.TryIconFile("icons/icon_rack.png", out iStd, out iDrop)) { iStd = Placeholders.Icon(new Color(0.35f, 0.22f, 0.12f)); iDrop = Placeholders.Icon(new Color(0.3f, 0.3f, 0.3f)); }
-            return new CustomItem(info, root, iStd, iDrop);
+            var ci = new CustomItem(info, root, iStd, iDrop);
+            ShelfDisplay.Place(ci, Quaternion.Euler(0, 180, 0));
+            return ci;
         }
 
         // Called by Custom Item Mod after it has created the real GadgetWithSnapPoint on the gadget object.

@@ -22,6 +22,7 @@ $pkg = Join-Path $OutputRoot 'RailRider'
 New-Item -ItemType Directory -Force $pkg | Out-Null
 Copy-Item (Join-Path $PSScriptRoot 'bin\Release\net48\RailRider.dll') $pkg -Force
 Copy-Item (Join-Path $PSScriptRoot 'Info.json') $pkg -Force
+Copy-Item (Join-Path $PSScriptRoot 'repositories.json') $pkg -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README_BETA.txt') -Destination (Join-Path $pkg 'README.txt') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE') -Destination $pkg -Force
 New-Item -ItemType Directory -Force (Join-Path $pkg "Models") | Out-Null
